@@ -10,7 +10,7 @@
 //   filete fino con rombo (CSS)
 //   el nombre      → Great Vibes en oro rosado liso, como en la portada
 //   arco dorado    → dibujado en SVG, con la gema arriba
-//   silueta.webp   → la quinceañera de espaldas, delante del arco
+//   quinceanera.jpeg → foto de la quinceañera, dentro del arco
 //
 // Todo se mide en cqw / cqh (ancho y alto de la columna), así en un
 // celular chico entra entero y en uno largo se reparte el espacio.
@@ -112,11 +112,12 @@ const nombre = "Bruna Saray";
                 </svg>
             </span>
 
+            <!-- Foto de la quinceañera dentro del arco, con su misma forma -->
             <img
-                src="/imagenes/silueta-suave.webp"
+                src="/imagenes/quinceanera.jpeg"
                 alt=""
-                width="900"
-                height="1077"
+                width="800"
+                height="1067"
                 class="silueta select-none"
             />
         </div>
@@ -287,14 +288,24 @@ const nombre = "Bruna Saray";
         filter: drop-shadow(0 2px 4px rgba(150, 80, 80, 0.35));
     }
 
+    /* La foto va dentro del arco: mismo ancho que su línea de adentro
+       (un poco menos) y la parte de arriba redonda como el arco */
     .silueta {
         position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        object-position: bottom center;
-        filter: drop-shadow(0 8px 18px rgba(150, 80, 70, 0.22));
+        left: 24.2%;
+        width: 51.6%;
+        top: -5.4%;
+        height: 83.4%;
+        object-fit: cover;
+        object-position: center top;
+        border-radius: 999px 999px 0 0;
+        border: 3px solid rgba(255, 255, 255, 0.9);
+        box-shadow: 0 8px 22px rgba(150, 80, 90, 0.25);
+    }
+
+    /* La gema, siempre por encima de la foto */
+    .gema {
+        z-index: 2;
     }
 
     /* ── Chispas ────────────────────────────────────────────── */
